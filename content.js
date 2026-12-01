@@ -192,6 +192,10 @@
     },
   ];
 
+  // who presents each slide, in slide order
+  const SPEAKERS = ['Alexis', 'Alexis', 'Alexis', 'Mikayla', 'Mikayla', 'Brian', 'Oli', 'Elizabeth', 'Mikayla', 'Brian', 'Elizabeth', 'Grace', 'Alexis'];
+  SLIDES.forEach((s, i) => { s.speaker = SPEAKERS[i]; });
+
   // the motif grows a little on every slide, like the 15 days of the game
   SLIDES.forEach((s, i) => { s.era = 1; s.g = 0.04 + (i / (SLIDES.length - 1)) * 0.96; });
 

@@ -29,6 +29,10 @@
     .num { font-family: var(--serif); font-weight: 800; font-size: 26px; color: var(--accent); min-width: 1.4em; }
     h2 { font-family: var(--serif); font-weight: 800; font-size: 23px; line-height: 1.3; flex: 1; }
     .time { color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .who { margin-top: 6px; padding-left: calc(1.4em * 26 / 19 + 14px); font-weight: 700; color: var(--indigo); }
+    .new-speaker { border-top: 6px solid var(--indigo); }
+    .people { margin-top: 24px; display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; }
+    .people dt { font-weight: 700; color: var(--indigo); }
     p.say { margin-top: 12px; }
     .total { margin-top: 32px; color: var(--muted); }
     @media print { li { box-shadow: none; break-inside: avoid; } header.band { display: none; } }
@@ -39,6 +43,7 @@
   <main>
     <h1>Bonsai Days pitch script</h1>
     <p class="meta" id="meta"></p>
+    <dl class="people" id="people"></dl>
     <ol id="script"></ol>
     <p class="total" id="total"></p>
   </main>
@@ -65,8 +70,17 @@
       document.getElementById('script').innerHTML = slides.map((s, i) => {
         const t = seconds(s.notes);
         total += t;
-        return `<li><div class="head"><span class="num">${i + 1}</span><h2>${headingOf(s)}</h2><span class="time">about ${t} s</span></div><p class="say">${s.notes}</p></li>`;
+        const handoff = i > 0 && slides[i - 1].speaker !== s.speaker ? ' class="new-speaker"' : '';
+        return `<li${handoff}><div class="head"><span class="num">${i + 1}</span><h2>${headingOf(s)}</h2><span class="time">about ${t} s</span></div><p class="who">${s.speaker}</p><p class="say">${s.notes}</p></li>`;
       }).join('');
+      const people = [];
+      slides.forEach((s, i) => {
+        let p = people.find((x) => x.name === s.speaker);
+        if (!p) people.push((p = { name: s.speaker, slides: [], secs: 0 }));
+        p.slides.push(i + 1);
+        p.secs += seconds(s.notes);
+      });
+      document.getElementById('people').innerHTML = people.map((p) => `<dt>${p.name}</dt><dd>Slides ${p.slides.join(', ')}, about ${clock(p.secs)}</dd>`).join('');
       document.getElementById('meta').innerHTML = `${slides.length} slides. <a href="./">Open the deck</a>`;
       document.getElementById('total').textContent = `Total: about ${clock(total)} at ${WORDS_PER_MINUTE} words a minute.`;
     })();

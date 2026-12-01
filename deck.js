@@ -41,7 +41,7 @@
     const part = beatsOf(index) ? `, beat ${beat + 1}` : '';
     cur.querySelector('.beat-part').textContent = part;
     $('#notes-text').textContent = P.SLIDES[index].notes;
-    $('#notes-where').textContent = `Slide ${index + 1} of ${P.SLIDES.length}`;
+    $('#notes-where').textContent = `Slide ${index + 1} of ${P.SLIDES.length}, ${P.SLIDES[index].speaker}`;
     const data = location.hash.endsWith('/data');
     history.replaceState(null, '', `#${index + 1}${data ? '/data' : ''}`);
   }
