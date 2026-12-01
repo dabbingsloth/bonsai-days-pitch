@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bonsai Days Pitch</title>
+  <meta name="description" content="A six-minute pitch for Bonsai Days, a short web game about caring for a bonsai and learning its history.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pitch.css">
+</head>
+<body>
+  <!-- the game's shared SVG definitions (leaf shapes, filters) -->
+  <svg id="global-defs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0"></svg>
+  <main id="stage" aria-live="polite"></main>
+  <aside id="notes" hidden aria-label="Speaker notes">
+    <div id="notes-text"></div>
+    <div id="notes-meta"><span id="notes-where"></span><span id="notes-timer">0:00 of 6:00</span></div>
+    <div id="notes-help">Right arrow or click: next. Left arrow: back. N: notes. F: sources for this slide. B: slide label. T: restart the timer.</div>
+  </aside>
+  <div id="facts" hidden role="dialog" aria-label="Sources for this slide"></div>
+
+  <!-- the game's own drawing code -->
+  <script src="game/util.js"></script>
+  <script src="game/defs.js"></script>
+  <script src="game/tree.js"></script>
+  <script src="game/pots.js"></script>
+  <script src="game/art.js"></script>
+  <!-- the pitch -->
+  <script src="facts.js"></script>
+  <script src="model.js"></script>
+  <script src="ui.js"></script>
+  <script src="content.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>

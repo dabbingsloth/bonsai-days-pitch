@@ -1,0 +1,57 @@
+# Bonsai Days Pitch
+
+A six-minute pitch deck for [Bonsai Days](https://dabbingsloth.github.io/bonsai-days/), a short web game about caring for a bonsai and learning its history.
+
+By Alexis, Brian, Elizabeth, Grace, Mikayla and Oli.
+
+**▶ Open the deck: https://dabbingsloth.github.io/bonsai-days-pitch/**
+
+The deck is drawn like the game's woodblock chapter, and every illustration comes from the game's own code: the title print, and a maple in a pot from the game's pot studio that grows a little on every slide.
+
+## Presenting
+
+| Key | What it does |
+|---|---|
+| Right arrow, Space or click | Next step or slide |
+| Left arrow | Back |
+| N | Show the speaker notes and a 6-minute timer (it starts on your first click) |
+| F | Show the sources for the current slide |
+| B | Show or hide the small "Slide x, beat y" label for rehearsal |
+| T | Restart the timer |
+
+The speaker notes run about five and a half minutes at a normal speaking pace. To get a PDF, print the page from Chrome (one slide per page).
+
+## The slides
+
+1. Bonsai Days
+2. The problem: a real bonsai takes years of care
+3. Vision and strategy
+4. Customer profile
+5. Value proposition
+6. The solution and our unique value
+7. TAM, SAM and SOM
+8. Competitive analysis
+9. Business model canvas
+10. Use of funds
+11. Pro forma financial model
+12. The ask
+
+## Where the numbers come from
+
+Every figure has an entry in `facts.js` with what it counts, its source, a quote and a status: matches the source, team estimate, our assessment or rule of thumb. Press F on a slide to see them. The sales, prices, add-on rates, costs and use of funds are team estimates, and they're all calculated in `model.js`, so changing one input updates every slide that uses it.
+
+## Files
+
+```
+index.html     the page
+pitch.css      the woodblock style
+content.js     every slide's text, layout and speaker notes   <- edit the words here
+facts.js       sources for every number
+model.js       the pro forma model
+ui.js          drawing helpers (the growing tree, stats)
+deck.js        navigation, notes, sources and the timer
+game/          a copy of the game's drawing code
+scripts/sync-game.mjs   refreshes game/ from the Bonsai Days repo
+```
+
+To pull in changes from the game, run `node scripts/sync-game.mjs` (it expects the game at `~/bonsai-days`, or set `BONSAI_DIR`).

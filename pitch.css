@@ -1,0 +1,223 @@
+/* Bonsai Days pitch. One 1600x900 stage, scaled to the window, drawn like the game's woodblock
+   chapter: cream paper with grain, sumi ink lines, indigo and vermilion, and an indigo bokashi band. */
+
+:root {
+  --serif: 'Shippori Mincho', 'Yu Mincho', serif;
+  --sans: 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, sans-serif;
+  --bg: #efe3c6; --panel: #f7eedb; --ink: #1f1712; --muted: #5d4c3b;
+  --accent: #c23a28; --indigo: #2a4a7f; --indigo-deep: #1b2f57;
+  --tone: #e0cfa8; --tone-light: #ebdfc2;
+  --line: 2px solid var(--ink); --print-shadow: 6px 6px 0 rgba(31, 23, 18, .2);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-h2: 64px; --t-h3: 30px; --t-body: 26px; --t-small: 20px; --t-fine: 13px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14110d; }
+body { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, figure { margin: 0; }
+
+#stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 50% 50%; }
+.slide { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--ink); font-size: var(--t-body); line-height: 1.35;
+  opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility 0s .5s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .5s var(--ease); }
+.slide .body { position: absolute; inset: 70px 340px 70px 96px; display: flex; flex-direction: column; gap: 44px; }
+.slide h2 { font-family: var(--serif); font-weight: 800; font-size: var(--t-h2); line-height: 1.12; max-width: 1150px; }
+.slide h3 { font-family: var(--serif); font-weight: 800; font-size: var(--t-h3); line-height: 1.2; }
+
+/* paper: fibres, a soft vignette, and the indigo band printed across the top */
+.slide::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .45; mix-blend-mode: multiply; z-index: 2;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .5 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+.slide::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; box-shadow: inset 0 0 160px rgba(90, 60, 20, .22); }
+.bokashi { position: absolute; left: 0; right: 0; top: 0; height: 30px; background: linear-gradient(var(--indigo-deep), rgba(42, 68, 120, 0)); }
+
+/* footer: sources left, rehearsal label right */
+.slide footer { position: absolute; left: 96px; right: 96px; bottom: 24px; display: flex; justify-content: space-between; gap: 40px; font-size: var(--t-fine); color: var(--muted); z-index: 4; }
+.slide footer .label { white-space: nowrap; opacity: .55; }
+.no-label .slide footer .label { visibility: hidden; }
+
+/* the motif: the maple, growing slide by slide */
+.motif { position: absolute; right: 70px; bottom: 60px; width: 250px; height: 300px; display: flex; align-items: flex-end; justify-content: center; z-index: 1; }
+.motif .bonsai { width: 100%; height: 100%; }
+
+/* beats */
+[data-beat] { opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+[data-beat].shown { opacity: 1; transform: none; }
+svg [data-beat] { transform: scale(.94); transform-box: fill-box; transform-origin: center; }
+svg [data-beat].shown { transform: none; }
+
+/* shared: a printed card, and a big number with what it counts */
+.side, .node, .vsquare, .b, .assume { background: var(--panel); border: var(--line); box-shadow: var(--print-shadow); }
+.stat b { display: block; font-family: var(--serif); font-weight: 800; font-size: 104px; line-height: 1; color: var(--accent); }
+.stat span { display: block; margin-top: 8px; font-size: var(--t-small); color: var(--muted); max-width: 320px; }
+
+/* 1. title */
+.is-title .body { inset: 0; }
+.is-title footer .src { visibility: hidden; }
+.full-art, .full-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.title-block { position: absolute; left: 110px; top: 90px; display: flex; gap: 44px; align-items: flex-start; }
+.cartouche { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 26px 18px; background: #f4ead2; border: 2px solid var(--ink); box-shadow: inset 0 0 0 5px #f4ead2, inset 0 0 0 6px var(--ink), var(--print-shadow); }
+.cartouche .jp { writing-mode: vertical-rl; font-family: var(--serif); font-weight: 800; font-size: 64px; line-height: 1; }
+.cartouche .en { writing-mode: vertical-rl; font-family: var(--serif); font-weight: 700; font-size: 26px; color: var(--accent); }
+.title-text { margin-top: 30px; background: rgba(244, 234, 210, .92); padding: 30px 40px 32px; border: var(--line); box-shadow: var(--print-shadow); }
+.title-text h1 { font-family: var(--serif); font-weight: 800; font-size: 96px; line-height: 1; }
+.byline { margin-top: 18px; font-size: var(--t-small); color: var(--muted); }
+
+/* 2. problem */
+.compare { display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; gap: 24px; margin-top: 20px; }
+.side { padding: 34px 40px; }
+.side h3 { font-size: 36px; margin-bottom: 22px; }
+.side.game h3 { color: var(--accent); }
+.side dl { display: grid; grid-template-columns: 110px 1fr; row-gap: 14px; font-size: 30px; }
+.side dt { font-size: var(--t-small); color: var(--muted); align-self: center; }
+.arrow { color: var(--accent); }
+
+/* 3. vision and strategy */
+.branch { position: relative; flex: 1; }
+.branch-line { position: absolute; left: 0; right: 0; top: 150px; width: 100%; height: 240px; color: #5a3a26; }
+.branch-line path { stroke-dasharray: 1600; stroke-dashoffset: 1600; }
+.on .branch-line path { animation: draw 2.4s .3s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.node { position: absolute; width: 340px; padding: 22px 26px; }
+.node .when { display: inline-block; background: var(--accent); color: #fbeedd; font-weight: 700; padding: 2px 12px; margin-bottom: 12px; font-size: var(--t-small); }
+.node.n1 { left: 0; top: 330px; }
+.node.n2 { left: 400px; top: 90px; }
+.node.n3 { left: 800px; top: 10px; }
+
+/* 4. customer profile */
+.profile { display: grid; grid-template-columns: 320px 540px; gap: 70px; align-items: center; flex: 1; min-height: 0; }
+.profile-stats { display: flex; flex-direction: column; gap: 34px; }
+.circle-wrap { position: relative; width: 540px; height: 540px; }
+.profile-circle { position: absolute; inset: 0; }
+.seg { position: absolute; width: 190px; font-size: 22px; line-height: 1.3; text-align: center; }
+.seg h3 { color: var(--indigo); margin-bottom: 8px; }
+.seg p { margin: 4px 0; }
+.seg.jobs { left: 300px; top: 130px; }
+.seg.gains { left: 60px; top: 130px; }
+.seg.pains { left: 175px; top: 350px; }
+
+/* 5. value map */
+.vmap { display: grid; grid-template-columns: 1fr 140px 300px; align-items: center; gap: 20px; flex: 1; }
+.vsquare { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+.vcell { padding: 26px 30px; }
+.vcell h3 { margin-bottom: 10px; color: var(--indigo); }
+.vcell p { margin: 4px 0; }
+.vcell.prod { grid-row: span 2; border-right: var(--line); background: var(--tone-light); }
+.vcell.relief { border-bottom: var(--line); }
+.vcircle { position: relative; width: 300px; height: 300px; font-family: var(--serif); font-weight: 800; font-size: 24px; }
+.vcircle svg { position: absolute; inset: 0; }
+.vcircle span { position: absolute; }
+.vcircle .c1 { left: 168px; top: 98px; } .vcircle .c2 { left: 116px; top: 214px; } .vcircle .c3 { left: 60px; top: 98px; }
+
+/* 6. solution: the tree as the game draws it in each chapter */
+.panels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; height: 440px; }
+.panel { position: relative; border: var(--line); box-shadow: var(--print-shadow); display: flex; flex-direction: column; overflow: hidden; }
+.panel .bonsai { flex: 1; width: 100%; min-height: 0; padding: 22px 22px 6px; }
+.panel figcaption { background: var(--ink); color: var(--bg); padding: 8px 16px; font-family: var(--serif); font-weight: 700; font-size: 24px; }
+.panel.p1 { background: #efe3c6; }
+.panel.p2 { background: #fff; }
+.panel.p3 { background: radial-gradient(ellipse at 50% 30%, #1d1448, #0b0920 70%); }
+.panel.p3 .bonsai { filter: drop-shadow(0 0 6px rgba(190, 255, 235, .5)) drop-shadow(0 0 22px rgba(143, 231, 255, .35)); }
+.uvp { font-family: var(--serif); font-weight: 800; font-size: 40px; color: var(--accent); }
+
+/* 7. TAM SAM SOM */
+.tam { display: grid; grid-template-columns: 560px 1fr; gap: 70px; align-items: center; flex: 1; }
+.rings { width: 560px; height: 560px; }
+.tam-key { display: flex; flex-direction: column; gap: 34px; }
+.tam-key .stat b { font-size: 88px; }
+.tam-key .stat span { font-size: var(--t-body); color: var(--ink); max-width: 460px; }
+.tam-key div:nth-child(1) .stat b { color: var(--muted); }
+.tam-key div:nth-child(2) .stat b { color: var(--indigo); }
+
+/* 8. competition map */
+.map { flex: 1; min-height: 0; display: flex; }
+.plot { position: relative; flex: 1; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); margin: 10px 60px 50px 50px;
+  background-image: linear-gradient(var(--tone) 2px, transparent 2px), linear-gradient(90deg, var(--tone) 2px, transparent 2px); background-size: 50% 50%; background-position: 100% 0; }
+.pt { position: absolute; width: 0; height: 0; font-size: var(--t-small); line-height: 1.2; }
+.pt i { position: absolute; left: -12px; bottom: -12px; width: 24px; height: 24px; border-radius: 50%; background: var(--panel); box-shadow: 0 0 0 3px var(--ink); }
+.pt .lbl { position: absolute; left: 24px; bottom: -14px; white-space: nowrap; }
+.pt.left .lbl { left: auto; right: 24px; }
+.pt.us i { left: -18px; bottom: -18px; width: 36px; height: 36px; background: var(--accent); box-shadow: 0 0 0 3px var(--ink); }
+.pt.us .lbl { right: 32px; bottom: -20px; }
+.pt.us b { font-family: var(--serif); font-size: 34px; color: var(--accent); }
+.ax { position: absolute; font-size: var(--t-small); color: var(--muted); }
+.ax.x { right: 0; bottom: -40px; }
+.ax.y { left: -44px; top: 0; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* 9. business model canvas */
+.bmc { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: 1fr 1fr auto; gap: 12px; flex: 1; min-height: 0; font-size: 21px; }
+.b { padding: 16px 18px; box-shadow: none; }
+.b h3 { font-size: 22px; color: var(--indigo); margin-bottom: 8px; }
+.b p { margin: 3px 0; }
+.b.kp { grid-column: 1 / 3; grid-row: 1 / 3; }
+.b.ka { grid-column: 3 / 5; grid-row: 1; }
+.b.kr { grid-column: 3 / 5; grid-row: 2; }
+.b.vp { grid-column: 5 / 7; grid-row: 1 / 3; background: var(--indigo); color: #f4ead2; }
+.b.vp h3 { color: #f4ead2; }
+.b.vp p { font-family: var(--serif); font-weight: 700; font-size: 26px; }
+.b.cr { grid-column: 7 / 9; grid-row: 1; }
+.b.ch { grid-column: 7 / 9; grid-row: 2; }
+.b.cs { grid-column: 9 / 11; grid-row: 1 / 3; }
+.b.co { grid-column: 1 / 6; grid-row: 3; }
+.b.rs { grid-column: 6 / 11; grid-row: 3; }
+.b.co h3, .b.rs h3 { color: var(--accent); }
+
+/* 10. use of funds */
+.uses { display: flex; flex-direction: column; gap: 20px; }
+.use { display: grid; grid-template-columns: 120px 460px 1fr; align-items: center; gap: 24px; }
+.use b { font-family: var(--serif); font-weight: 800; font-size: 40px; text-align: right; }
+.use-bar { height: 34px; background: var(--tone-light); border: 2px solid var(--ink); }
+.use-bar i { display: block; height: 100%; width: var(--w); background: var(--indigo); transform-origin: left; transform: scaleX(0); }
+.use:first-child .use-bar i { background: var(--accent); }
+.on .use-bar i { animation: grow 1s var(--ease) forwards; }
+@keyframes grow { to { transform: scaleX(1); } }
+
+/* 11. pro forma */
+.proforma { display: grid; grid-template-columns: 1fr 300px; gap: 50px; align-items: start; }
+.pf { border-collapse: collapse; font-size: 28px; width: 100%; }
+.pf th, .pf td { padding: 12px 16px; text-align: right; border-bottom: 2px solid var(--tone); font-variant-numeric: tabular-nums; }
+.pf thead th { font-family: var(--serif); color: var(--indigo); border-bottom: var(--line); }
+.pf tbody th { text-align: left; font-weight: 400; color: var(--muted); }
+.pf tr.total th, .pf tr.total td { font-family: var(--serif); font-weight: 800; font-size: 36px; color: var(--accent); border-bottom: none; }
+.pf tr.total th { color: var(--ink); }
+.assume { list-style: none; padding: 22px 26px; font-size: 22px; }
+.assume li { margin: 6px 0; }
+
+/* 12. finale */
+.finale { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 640px; align-items: center; gap: 30px; }
+.finale h2 { font-size: 80px; }
+.finale .play { margin-top: 34px; font-size: 28px; }
+.finale .play b { color: var(--indigo); font-weight: 700; }
+.finale-tree { height: 680px; display: flex; align-items: flex-end; justify-content: center; }
+.finale-tree .bonsai { width: 100%; height: 100%; }
+
+/* presenter overlays */
+#notes { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(12, 10, 18, .94); color: #f2efe8; font-family: var(--sans); padding: 18px 28px 22px; display: grid; grid-template-columns: 1fr auto; gap: 8px 30px; font-size: 20px; line-height: 1.5; }
+#notes-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 15px; color: #b9b3a8; white-space: nowrap; }
+#notes-help { grid-column: 1 / -1; font-size: 14px; color: #8f897f; }
+#facts { position: fixed; inset: 0; z-index: 40; background: rgba(12, 10, 18, .7); display: grid; place-items: center; padding: 30px; font-family: var(--sans); }
+.facts-card { background: #fbf7ee; color: var(--ink); max-width: 1200px; width: 100%; max-height: 90vh; overflow: auto; padding: 28px 32px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.facts-card h2 { font-family: var(--serif); font-size: 30px; margin: 0 0 16px; }
+.facts-card table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.facts-card th { text-align: left; padding: 8px; border-bottom: 2px solid var(--ink); }
+.facts-card td { vertical-align: top; padding: 10px 8px; border-bottom: 1px solid #ddd2bd; }
+.facts-card td b { display: block; font-size: 18px; }
+.facts-card q { display: block; margin-top: 6px; color: var(--muted); }
+.facts-card a { color: var(--indigo); }
+.facts-card p { margin-top: 14px; color: var(--muted); font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* print: one slide per page, every beat shown, no rehearsal label */
+@media print {
+  @page { size: 1600px 900px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: none; }
+  #stage { position: static; transform: none !important; height: auto; }
+  .slide { position: relative; opacity: 1; visibility: visible; page-break-after: always; break-after: page; height: 900px; }
+  [data-beat] { opacity: 1 !important; transform: none !important; }
+  .use-bar i, .branch-line path { animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
+  .slide footer .label, #notes, #facts { display: none !important; }
+}
