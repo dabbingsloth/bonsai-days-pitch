@@ -86,6 +86,8 @@ svg [data-beat].shown { transform: none; }
 .node.n3 { left: 800px; top: 10px; }
 
 /* 4. customer profile */
+.player-stats { flex: 1; display: flex; justify-content: center; align-items: center; gap: 90px; text-align: center; }
+.player-stats .stat span { max-width: 340px; margin-left: auto; margin-right: auto; font-size: var(--t-body); color: var(--ink); }
 .profile { display: grid; grid-template-columns: 320px 540px; gap: 70px; align-items: center; flex: 1; min-height: 0; }
 .profile-stats { display: flex; flex-direction: column; gap: 34px; }
 .circle-wrap { position: relative; width: 540px; height: 540px; }

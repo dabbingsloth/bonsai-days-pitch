@@ -7,7 +7,7 @@
   const { bonsai, stat, cartouche } = P.UI;
   const M = P.MODEL;
   const y3 = M.rows[2];
-  const somShare = ((y3.gross / 520e6) * 100).toFixed(2);
+  const somShare = ((y3.revenue / 520e6) * 100).toFixed(2);
   const TEAM = 'Alexis, Brian, Elizabeth, Grace, Mikayla and Oli';
 
   const SLIDES = [
@@ -46,19 +46,10 @@
     },
     // 4 ---------------------------------------------------------------------------------
     {
-      season: 'spring', facts: ['sago'],
-      html: () => `<h2>Our customer: cozy gamers who love plants</h2>
-        <div class="profile">
-          <div class="profile-stats">${stat('44%', 'of US gamers play cozy games to relax')}${stat('41%', 'play to escape stress')}</div>
-          <div class="circle-wrap">
-            <svg class="profile-circle" viewBox="0 0 540 540" aria-hidden="true"><circle cx="270" cy="270" r="262" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>
-              <path d="M270 270V8M270 270L497 401M270 270L43 401" stroke="var(--ink)" stroke-width="3"/></svg>
-            <div class="seg jobs"><h3>Jobs</h3><p>Unwind</p><p>Learn something real</p></div>
-            <div class="seg gains"><h3>Gains</h3><p>Calm progress</p><p>A finished tree</p></div>
-            <div class="seg pains"><h3>Pains</h3><p>No space or time</p><p>Afraid to kill a tree</p></div>
-          </div>
-        </div>`,
-      notes: 'Our customer is a cozy-game player who loves plants and Japanese culture but doesn\'t have the time, space or confidence for a real tree. They play to unwind: in a 2025 Sago survey, 44 percent of US gamers said they play cozy games to relax, and 41 percent to escape daily stress. Their job is to unwind and learn something real. Their pains are space, time and the fear of killing a plant, and they want calm progress and a finished tree.',
+      season: 'spring', facts: ['sago', 'steamCozy'],
+      html: () => `<h2>Our players: cozy gamers who want a stress-free way to explore an intimidating hobby</h2>
+        <div class="player-stats">${stat('186%', 'growth in cozy games on Steam in the last year')}${stat('~50%', 'of gamers play cozy games to relax')}${stat('~53%', 'play to take a break from stress and anxiety')}</div>`,
+      notes: 'Our players are cozy gamers who want a stress-free way to explore an intimidating hobby. Cozy games on Steam grew 186 percent in the last year. About half of gamers play cozy games to relax, and about 53 percent play to take a break from stress and anxiety. A real bonsai feels risky and slow, and our game lets them try it without the pressure.',
     },
     // 5 ---------------------------------------------------------------------------------
     {
@@ -101,10 +92,10 @@
           <div class="tam-key">
             <div data-beat="1">${stat('$1.04B', 'TAM: cozy games worldwide')}</div>
             <div data-beat="2">${stat('$520M', 'SAM: North America')}</div>
-            <div data-beat="3">${stat(M.money(y3.gross), `SOM: our year 3, ${somShare}% of SAM`)}</div>
+            <div data-beat="3">${stat(M.money(y3.revenue), `SOM: our year 3, ${somShare}% of SAM`)}</div>
           </div>
         </div>`,
-      notes: 'Our total market is cozy games: about one billion dollars of spending worldwide in 2025, according to Intel Market Research. Our serviceable market is North America, where we launch first, at about 520 million. Our obtainable market is what our model reaches by year three: 280 thousand dollars, about five hundredths of a percent of North America. Research firms disagree on this market\'s size, so we kept our share small.',
+      notes: 'Our total market is cozy games: about one billion dollars of spending worldwide in 2025, according to Intel Market Research. Our serviceable market is North America, where we launch first, at about 520 million. Our obtainable market is what our pro forma reaches in year three: about 445 thousand dollars, under a tenth of a percent of North America. Research firms disagree on this market\'s size, so we kept our share small.',
     },
     // 8 ---------------------------------------------------------------------------------
     {
@@ -158,23 +149,22 @@
     },
     // 11 --------------------------------------------------------------------------------
     {
-      season: 'autumn', facts: ['model', 'steamCut', 'appleCut', 'boxleiter', 'treeBonsai', 'botany'],
+      season: 'autumn', facts: ['proforma', 'model'],
       html: () => {
         const r = M.rows;
         const line = (label, fn, cls) => `<tr class="${cls || ''}"><th>${label}</th>${r.map((y) => `<td>${fn(y)}</td>`).join('')}</tr>`;
-        return `<h2>Pro forma: profitable from year 2</h2>
+        return `<h2>Pro forma: profitable from year 3</h2>
           <div class="proforma">
-            <table class="pf"><thead><tr><th></th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead><tbody>
-              ${line('Copies sold', (y) => y.units.toLocaleString('en-US'))}
-              ${line('Sales', (y) => M.money(y.gross))}
-              ${line('Store fees', (y) => M.money(-y.fees))}
-              ${line('Costs', (y) => M.money(-y.costs))}
-              ${line('Profit', (y) => M.money(y.profit), 'total')}
+            <table class="pf"><thead><tr><th></th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>Year 4</th></tr></thead><tbody>
+              ${line('Revenue', (y) => M.money(y.revenue))}
+              ${line('Cost of sales', (y) => M.money(-y.cogs))}
+              ${line('Operating costs', (y) => M.money(-y.opex))}
+              ${line('Net income', (y) => M.money(y.net), 'total')}
             </tbody></table>
-            <ul class="assume"><li>$8 average price</li><li>1 in 4 buy an add-on</li><li>30% store fee</li></ul>
+            <ul class="assume"><li>$30 game</li><li>$10 soundtrack</li><li>1,000 copies in month 1</li><li>30% to the publisher</li></ul>
           </div>`;
       },
-      notes: 'Here\'s our three-year pro forma. We assume fifteen thousand copies in year one, rising to thirty thousand, at an average of eight dollars after discounts, and that one in four new buyers buys an add-on. After the stores\' thirty percent, year one roughly breaks even on the raise, year two makes about 39 thousand dollars and year three about 56 thousand. Fifteen thousand copies sits between Tree.Bonsai and Botany Manor, estimated from their Steam reviews.',
+      notes: 'Here’s our four-year pro forma. The game sells for thirty dollars and the soundtrack for ten. We start at a thousand copies in the launch month, and game sales grow thirty, fifty and sixty percent in the following years. The publisher takes thirty percent of game sales. Revenue goes from about 224 thousand dollars in year one to 716 thousand in year four. We lose about 61 thousand in year one and 22 thousand in year two, which the hundred thousand dollar raise covers. We turn a profit in year three, about 58 thousand after tax, and about 171 thousand in year four.',
     },
     // 12 --------------------------------------------------------------------------------
     {
