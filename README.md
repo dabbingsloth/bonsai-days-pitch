@@ -6,6 +6,8 @@ By Alexis, Brian, Elizabeth, Grace, Mikayla and Oli.
 
 **▶ Open the deck: https://dabbingsloth.github.io/bonsai-days-pitch/**
 
+**Read the script: https://dabbingsloth.github.io/bonsai-days-pitch/script.html**
+
 The deck is drawn like the game's woodblock chapter, and every illustration comes from the game's own code: the title print, and a maple in a pot from the game's pot studio that grows a little on every slide.
 
 ## Presenting
@@ -51,6 +53,7 @@ facts.js       sources for every number
 model.js       the pro forma model
 ui.js          drawing helpers (the growing tree, stats)
 deck.js        navigation, notes, sources and the timer
+script.html    the speaker script, built from the notes in content.js
 game/          a copy of the game's drawing code
 scripts/sync-game.mjs   refreshes game/ from the Bonsai Days repo
 ```

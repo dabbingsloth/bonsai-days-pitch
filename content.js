@@ -6,6 +6,7 @@
   const P = (window.PITCH = window.PITCH || {});
   const { bonsai, stat, cartouche } = P.UI;
   const M = P.MODEL;
+  const spoken = (n) => `${Math.round(n / 1000)} thousand dollars`;
   const TEAM = 'Alexis, Brian, Elizabeth, Grace, Mikayla and Oli';
 
   const SLIDES = [
@@ -173,10 +174,10 @@
               ${line('Operating costs', (y) => M.money(-y.opex))}
               ${line('Net income', (y) => M.money(y.net), 'total')}
             </tbody></table>
-            <ul class="assume"><li>$30 game</li><li>$10 soundtrack</li><li>1,000 copies in month 1</li><li>30% to the publisher</li></ul>
+            <ul class="assume"><li>$10 game</li><li>$2 to $5 add-ons</li><li>3,000 copies in month 1</li><li>30% to the stores</li></ul>
           </div>`;
       },
-      notes: 'Here’s our four-year pro forma. The game sells for thirty dollars and the soundtrack for ten. We start at a thousand copies in the launch month, and game sales grow thirty, fifty and sixty percent in the following years. The publisher takes thirty percent of game sales. Revenue goes from about 224 thousand dollars in year one to 716 thousand in year four. We lose about 61 thousand in year one and 22 thousand in year two, which the hundred thousand dollar raise covers. We turn a profit in year three, about 58 thousand after tax, and about 171 thousand in year four.',
+      notes: `Here’s our four-year pro forma. The game sells for ten dollars, and about one in six buyers also buys an add-on at around three fifty. We start at three thousand copies in the launch month, and sales grow thirty, fifty and sixty percent in the following years. The stores take thirty percent. Revenue goes from about ${spoken(M.rows[0].revenue)} in year one to ${spoken(M.rows[3].revenue)} in year four. We lose about ${spoken(-M.rows[0].net)} in year one and ${spoken(-M.rows[1].net)} in year two, which the hundred thousand dollar raise covers. We turn a profit in year three, about ${spoken(M.rows[2].net)} after tax, and about ${spoken(M.rows[3].net)} in year four.`,
     },
     // 12 --------------------------------------------------------------------------------
     {
