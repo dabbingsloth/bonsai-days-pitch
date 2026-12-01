@@ -25,19 +25,19 @@ The speaker notes run about five and a half minutes at a normal speaking pace. T
 
 ## The slides
 
-1. Bonsai Days
-2. The problem: a real bonsai takes years of care
-3. Vision and strategy
-4. Our players
-5. Customer persona: Evelyn
-6. Value proposition
-7. Unique value proposition
-8. TAM, SAM and SOM
-9. Competitive analysis
-10. Business model canvas
-11. Use of funds
-12. Pro forma financial model
-13. The ask
+1. Bonsai Days (Alexis)
+2. The problem: a real bonsai takes years of care (Alexis)
+3. Vision and strategy (Alexis)
+4. Our players (Mikayla)
+5. Customer persona: Evelyn (Mikayla)
+6. Competitive analysis (Mikayla)
+7. Solution and unique value proposition (Oli)
+8. Value proposition (Brian)
+9. Business model canvas (Brian)
+10. TAM, SAM and SOM (Elizabeth)
+11. Use of funds (Elizabeth)
+12. Pro forma financial model (Grace)
+13. The ask (Oli)
 
 ## Where the numbers come from
 
