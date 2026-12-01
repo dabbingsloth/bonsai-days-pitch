@@ -26,19 +26,20 @@ The speaker notes run about five and a half minutes at a normal speaking pace. T
 1. Bonsai Days
 2. The problem: a real bonsai takes years of care
 3. Vision and strategy
-4. Customer profile
-5. Value proposition
-6. The solution and our unique value
-7. TAM, SAM and SOM
-8. Competitive analysis
-9. Business model canvas
-10. Use of funds
-11. Pro forma financial model
-12. The ask
+4. Our players
+5. Customer persona: Evelyn
+6. Value proposition
+7. Unique value proposition
+8. TAM, SAM and SOM
+9. Competitive analysis
+10. Business model canvas
+11. Use of funds
+12. Pro forma financial model
+13. The ask
 
 ## Where the numbers come from
 
-Every figure has an entry in `facts.js` with what it counts, its source, a quote and a status: matches the source, team estimate, our assessment or rule of thumb. Press F on a slide to see them. The sales, prices, add-on rates, costs and use of funds are team estimates, and they're all calculated in `model.js`, so changing one input updates every slide that uses it.
+Every figure has an entry in `facts.js` with what it counts, its source, a quote and a status: matches the source, team estimate, our assessment or rule of thumb. Press F on a slide to see them. The pro forma comes from the team's pro forma sheet and lives in `model.js`. The market sizes, the 186% figure and the use of funds are team figures.
 
 ## Files
 

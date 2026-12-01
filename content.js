@@ -6,8 +6,6 @@
   const P = (window.PITCH = window.PITCH || {});
   const { bonsai, stat, cartouche } = P.UI;
   const M = P.MODEL;
-  const y3 = M.rows[2];
-  const somShare = ((y3.revenue / 520e6) * 100).toFixed(2);
   const TEAM = 'Alexis, Brian, Elizabeth, Grace, Mikayla and Oli';
 
   const SLIDES = [
@@ -51,6 +49,18 @@
         <div class="player-stats">${stat('186%', 'growth in cozy games on Steam in the last year')}${stat('~50%', 'of gamers play cozy games to relax')}${stat('~53%', 'play to take a break from stress and anxiety')}</div>`,
       notes: 'Our players are cozy gamers who want a stress-free way to explore an intimidating hobby. Cozy games on Steam grew 186 percent in the last year. About half of gamers play cozy games to relax, and about 53 percent play to take a break from stress and anxiety. A real bonsai feels risky and slow, and our game lets them try it without the pressure.',
     },
+    // 4b: persona -----------------------------------------------------------------------
+    {
+      season: 'spring', facts: ['persona'],
+      html: () => `<h2>Meet Evelyn: she wants a bonsai but fears it will die</h2>
+        <div class="persona">
+          <div class="who">${cartouche('エブリン', 'Evelyn')}
+            <dl><dt>Age</dt><dd>20</dd><dt>Studies</dt><dd>Marketing, sophomore at NYU</dd><dt>Lives in</dt><dd>New York City</dd><dt>Hobbies</dt><dd>Video games, baking, gardening, reading</dd></dl></div>
+          <div class="b"><h3>Goals</h3><p>Land an internship</p><p>Get involved on campus</p><p>Keep her own garden</p><p>Grow a bonsai</p></div>
+          <div class="b"><h3>Challenges</h3><p>No time for hobbies</p><p>Stress and anxiety</p><p>Afraid a real tree will die</p></div>
+        </div>`,
+      notes: 'Meet Evelyn, our customer persona. She’s a twenty-year-old marketing sophomore at NYU who wants an internship and wants to get involved on campus. She loves gaming, gardening, reading and baking, but her schedule leaves little room for them. She would love to grow a bonsai, but she doesn’t have the time to care for one and she’s afraid it will die. When she does have time, she plays cozy games to escape her anxiety. Bonsai Days is built for her.',
+    },
     // 5 ---------------------------------------------------------------------------------
     {
       season: 'summer', facts: ['game'],
@@ -69,20 +79,22 @@
     },
     // 6 ---------------------------------------------------------------------------------
     {
-      season: 'summer', facts: ['game'], noMotif: true,
-      html: () => `<h2>One tree, fifteen days, three art styles</h2>
-        <div class="panels">
-          <figure class="panel p1">${bonsai(0.25, 1, 'spring')}<figcaption>Woodblock</figcaption></figure>
-          <figure class="panel p2">${bonsai(0.6, 2, 'summer')}<figcaption>Manga</figcaption></figure>
-          <figure class="panel p3">${bonsai(1, 3, 'autumn')}<figcaption>Light</figcaption></figure>
-        </div>
-        <p class="uvp">Bonsai care and its history, in one evening</p>`,
-      notes: 'The solution is the game itself. Each day is a short story scene, then one hands-on moment: watering, pruning, or a design choice. The art style changes with the history being told: woodblock prints for the Edo period, manga for the twentieth century, and light for bonsai today. Our unique value: unlike other bonsai games, it teaches the history along with the care, and you can finish it in one evening.',
+      season: 'summer', facts: ['game'],
+      html: () => `<h2>Players learn bonsai at their own pace, without a costly class</h2>
+        <dl class="position">
+          <dt>For</dt><dd>cozy gamers</dd>
+          <dt>who</dt><dd>seek an accessible, relaxing way to explore bonsai,</dd>
+          <dt>Bonsai Days</dt><dd>is a PC and mobile game</dd>
+          <dt>that</dt><dd class="key">brings the art of bonsai into a digital experience while preserving its meditative and thoughtful qualities.</dd>
+          <dt>Unlike</dt><dd>costly in-person or online classes,</dd>
+          <dt>Bonsai Days</dt><dd class="key">lets players relax, learn and grow at their own pace.</dd>
+        </dl>`,
+      notes: 'Here’s our unique value proposition. For cozy gamers who want an accessible, relaxing way to explore bonsai, Bonsai Days is a PC and mobile game that brings the art of bonsai into a digital experience while keeping its meditative, thoughtful feel. Each day is a short story scene and one hands-on moment: watering, pruning or a design choice. Unlike costly in-person or online classes, Bonsai Days lets players relax, learn and grow at their own pace.',
     },
     // 7 ---------------------------------------------------------------------------------
     {
       season: 'summer', facts: ['cozyGlobal', 'cozyNA', 'som'], beats: 3,
-      html: () => `<h2>Market: cozy games are worth $1 billion a year</h2>
+      html: () => `<h2>Market: $850 million, and we aim for $935,000 of it</h2>
         <div class="tam">
           <svg class="rings" viewBox="0 0 640 640" aria-hidden="true">
             <circle data-beat="1" cx="320" cy="320" r="310" fill="var(--tone-light)" stroke="var(--ink)" stroke-width="3"/>
@@ -90,12 +102,12 @@
             <circle data-beat="3" cx="320" cy="545" r="55" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>
           </svg>
           <div class="tam-key">
-            <div data-beat="1">${stat('$1.04B', 'TAM: cozy games worldwide')}</div>
-            <div data-beat="2">${stat('$520M', 'SAM: North America')}</div>
-            <div data-beat="3">${stat(M.money(y3.revenue), `SOM: our year 3, ${somShare}% of SAM`)}</div>
+            <div data-beat="1">${stat('$850M', 'TAM: total market')}</div>
+            <div data-beat="2">${stat('$187M', 'SAM: the market we can serve')}</div>
+            <div data-beat="3">${stat('$935K', 'SOM: our share, 0.5% of SAM')}</div>
           </div>
         </div>`,
-      notes: 'Our total market is cozy games: about one billion dollars of spending worldwide in 2025, according to Intel Market Research. Our serviceable market is North America, where we launch first, at about 520 million. Our obtainable market is what our pro forma reaches in year three: about 445 thousand dollars, under a tenth of a percent of North America. Research firms disagree on this market\'s size, so we kept our share small.',
+      notes: 'Our total addressable market is 850 million dollars. The part we can serve is 187 million. Our obtainable market is 935 thousand dollars, about half a percent of what we can serve.',
     },
     // 8 ---------------------------------------------------------------------------------
     {

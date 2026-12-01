@@ -86,6 +86,13 @@ svg [data-beat].shown { transform: none; }
 .node.n3 { left: 800px; top: 10px; }
 
 /* 4. customer profile */
+.persona { flex: 1; display: grid; grid-template-columns: 520px 1fr 1fr; gap: 36px; align-items: start; margin-top: 40px; max-width: 1180px; }
+.persona .who { display: flex; gap: 28px; align-items: flex-start; }
+.persona dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: var(--t-small); }
+.persona dt { color: var(--muted); }
+.persona .b { padding: 22px 26px; box-shadow: var(--print-shadow); }
+.persona .b h3 { font-size: var(--t-h3); }
+.persona .b p { margin: 8px 0; }
 .player-stats { flex: 1; display: flex; justify-content: center; align-items: center; gap: 90px; text-align: center; }
 .player-stats .stat span { max-width: 340px; margin-left: auto; margin-right: auto; font-size: var(--t-body); color: var(--ink); }
 .profile { display: grid; grid-template-columns: 320px 540px; gap: 70px; align-items: center; flex: 1; min-height: 0; }
@@ -121,6 +128,10 @@ svg [data-beat].shown { transform: none; }
 .panel.p2 { background: #fff; }
 .panel.p3 { background: radial-gradient(ellipse at 50% 30%, #1d1448, #0b0920 70%); }
 .panel.p3 .bonsai { filter: drop-shadow(0 0 6px rgba(190, 255, 235, .5)) drop-shadow(0 0 22px rgba(143, 231, 255, .35)); }
+.position { display: grid; grid-template-columns: 220px 1fr; gap: 14px 36px; margin-top: 36px; max-width: 1150px; align-items: baseline; }
+.position dt { color: var(--muted); font-size: var(--t-body); }
+.position dd { font-size: 30px; }
+.position dd.key { font-family: var(--serif); font-weight: 800; font-size: 40px; line-height: 1.2; color: var(--indigo); }
 .uvp { font-family: var(--serif); font-weight: 800; font-size: 40px; color: var(--accent); }
 
 /* 7. TAM SAM SOM */
