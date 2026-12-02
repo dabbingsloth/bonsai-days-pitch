@@ -18,7 +18,6 @@ The deck is drawn like the game's woodblock chapter, and every illustration come
 | Left arrow | Back |
 | N | Show the speaker notes and a 5-minute timer (it starts on your first click) |
 | F | Show the sources for the current slide |
-| B | Show or hide the small "Slide x, beat y" label for rehearsal |
 | T | Restart the timer |
 
 The speaker notes run about five minutes at a normal speaking pace (150 words a minute). To get a PDF, print the page from Chrome (one slide per page).

@@ -32,10 +32,8 @@ h1, h2, h3, p, ul, dl, figure { margin: 0; }
 .slide::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; box-shadow: inset 0 0 160px rgba(90, 60, 20, .22); }
 .bokashi { position: absolute; left: 0; right: 0; top: 0; height: 30px; background: linear-gradient(var(--indigo-deep), rgba(42, 68, 120, 0)); }
 
-/* footer: sources left, rehearsal label right */
+/* footer: sources */
 .slide footer { position: absolute; left: 96px; right: 96px; bottom: 24px; display: flex; justify-content: space-between; gap: 40px; font-size: var(--t-fine); color: var(--muted); z-index: 4; }
-.slide footer .label { white-space: nowrap; opacity: .55; }
-.no-label .slide footer .label { visibility: hidden; }
 
 /* the motif: the maple, growing slide by slide */
 .motif { position: absolute; right: 70px; bottom: 60px; width: 250px; height: 300px; display: flex; align-items: flex-end; justify-content: center; z-index: 1; }
@@ -232,7 +230,7 @@ svg [data-beat].shown { transform: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* print: one slide per page, every beat shown, no rehearsal label */
+/* print: one slide per page, every beat shown */
 @media print {
   @page { size: 1600px 900px; margin: 0; }
   html, body { overflow: visible; height: auto; background: none; }
@@ -240,5 +238,5 @@ svg [data-beat].shown { transform: none; }
   .slide { position: relative; opacity: 1; visibility: visible; page-break-after: always; break-after: page; height: 900px; }
   [data-beat] { opacity: 1 !important; transform: none !important; }
   .use-bar i, .branch-line path { animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-  .slide footer .label, #notes, #facts { display: none !important; }
+  #notes, #facts { display: none !important; }
 }
