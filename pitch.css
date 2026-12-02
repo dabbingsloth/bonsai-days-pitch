@@ -177,8 +177,15 @@ svg [data-beat].shown { transform: none; }
 .b.co h3, .b.rs h3 { color: var(--accent); }
 
 /* 10. use of funds */
-.uses { display: flex; flex-direction: column; gap: 20px; }
-.use { display: grid; grid-template-columns: 120px 460px 1fr; align-items: center; gap: 24px; }
+.uses { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.use { display: grid; grid-template-columns: 120px 400px 1fr; align-items: center; gap: 24px; }
+.use-what span { display: block; font-weight: 700; font-size: var(--t-body); line-height: 1.2; }
+.use-what small { display: block; font-size: var(--t-small); color: var(--muted); line-height: 1.25; }
+.milestones { list-style: none; padding: 0; margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1150px; border-top: 4px solid var(--ink); }
+.milestones li { position: relative; padding-top: 18px; }
+.milestones li::before { content: ''; position: absolute; top: -13px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); }
+.milestones b { display: block; font-family: var(--serif); font-weight: 800; font-size: 28px; color: var(--indigo); }
+.milestones span { font-size: var(--t-small); }
 .use b { font-family: var(--serif); font-weight: 800; font-size: 40px; text-align: right; }
 .use-bar { height: 34px; background: var(--tone-light); border: 2px solid var(--ink); }
 .use-bar i { display: block; height: 100%; width: var(--w); background: var(--indigo); transform-origin: left; transform: scaleX(0); }

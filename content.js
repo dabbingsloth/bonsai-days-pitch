@@ -153,12 +153,22 @@
     {
       season: 'autumn', facts: ['storeFees'],
       html: () => {
-        const uses = [['Development and ports', 40000], ['Marketing', 20000], ['Art, music and sound', 15000], ['Add-on packs', 10000], ['Playtesting and translation', 10000], ['Legal and store fees', 5000]];
-        const bar = ([label, amt], i) => `<div class="use" style="--w:${amt / 400}%"><b>${M.money(amt)}</b><div class="use-bar"><i style="animation-delay:${i * 0.12}s"></i></div><span>${label}</span></div>`;
+        const uses = [
+          ['Development and ports', 40000, 'Finish the game and build it for Steam, iPhone and Android'],
+          ['Marketing', 20000, 'A trailer, festival booths and cozy-game streamers'],
+          ['Art, music and sound', 15000, 'An original soundtrack, sound effects and final art'],
+          ['Add-on packs', 10000, 'Two packs of new trees and glazes, ready at launch'],
+          ['Playtesting and translation', 10000, 'Rounds of player tests, then translated text'],
+          ['Legal and store fees', 5000, 'Company setup and store accounts, including Steam’s $100 fee'],
+        ];
+        const bar = ([label, amt, detail], i) => `<div class="use" style="--w:${amt / 400}%"><b>${M.money(amt)}</b><div class="use-bar"><i style="animation-delay:${i * 0.12}s"></i></div><div class="use-what"><span>${label}</span><small>${detail}</small></div></div>`;
+        const steps = [['Month 6', 'Steam page and free demo'], ['Month 9', 'Steam Next Fest'], ['Month 12', 'Launch on Steam and phones']];
+        const step = ([when, what]) => `<li><b>${when}</b><span>${what}</span></li>`;
         return `<h2>Use of funds: $100,000 to launch in 12 months</h2>
-          <div class="uses">${uses.map(bar).join('')}</div>`;
+          <div class="uses">${uses.map(bar).join('')}</div>
+          <ol class="milestones">${steps.map(step).join('')}</ol>`;
       },
-      notes: 'We’re asking for one hundred thousand dollars. Forty thousand goes to development and ports, twenty to marketing, fifteen to art, music and sound, ten to add-on packs, ten to playtesting and translation, and five to legal and store fees. We’ll have a Steam page and demo by month six, and launch by month twelve.',
+      notes: 'We’re asking for one hundred thousand dollars. Forty thousand finishes the game and ports it to Steam and phones. Twenty goes to marketing, fifteen to art, music and sound, ten to two add-on packs, ten to playtesting and translation, and five to legal and store fees. We’ll have a Steam page and demo by month six, join Steam Next Fest by month nine, and launch by month twelve.',
     },
     // 12 -------------------------------------------------------------------------------
     {
