@@ -1,6 +1,6 @@
 # Bonsai Days Pitch
 
-A six-minute pitch deck for [Bonsai Days](https://dabbingsloth.github.io/bonsai-days/), a short web game about caring for a bonsai and learning its history.
+A five-minute pitch deck for [Bonsai Days](https://dabbingsloth.github.io/bonsai-days/), a short web game about caring for a bonsai and learning its history.
 
 By Alexis, Brian, Elizabeth, Grace, Mikayla and Oli.
 
@@ -16,12 +16,12 @@ The deck is drawn like the game's woodblock chapter, and every illustration come
 |---|---|
 | Right arrow, Space or click | Next step or slide |
 | Left arrow | Back |
-| N | Show the speaker notes and a 6-minute timer (it starts on your first click) |
+| N | Show the speaker notes and a 5-minute timer (it starts on your first click) |
 | F | Show the sources for the current slide |
 | B | Show or hide the small "Slide x, beat y" label for rehearsal |
 | T | Restart the timer |
 
-The speaker notes run about five and a half minutes at a normal speaking pace. To get a PDF, print the page from Chrome (one slide per page).
+The speaker notes run about five minutes at a normal speaking pace (150 words a minute). To get a PDF, print the page from Chrome (one slide per page).
 
 ## The slides
 

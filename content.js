@@ -6,7 +6,7 @@
   const P = (window.PITCH = window.PITCH || {});
   const { bonsai, stat, cartouche } = P.UI;
   const M = P.MODEL;
-  const spoken = (n) => `${Math.round(n / 1000)} thousand dollars`;
+  const k = (n) => Math.round(n / 1000);
   const TEAM = 'Alexis, Brian, Elizabeth, Grace, Mikayla and Oli';
 
   const SLIDES = [
@@ -16,7 +16,7 @@
       html: () => `<div class="full-art"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${window.BD.art.title()}</svg></div>
         <div class="title-block">${cartouche('盆栽の日々', 'Bonsai Days')}
           <div class="title-text"><h1>Bonsai Days</h1><p class="byline">${TEAM}</p></div></div>`,
-      notes: 'Hi, we\'re Alexis, Brian, Elizabeth, Grace, Mikayla and Oli. Bonsai Days is a short web game about patience. You visit Haruki-sensei, an old bonsai keeper in Ōmiya, and over fifteen days you water, prune and shape a tree on his windowsill while he and his granddaughter tell you the history of bonsai. It already works, and today we\'re asking for the money to launch it.',
+      notes: 'Hi, we’re Alexis, Brian, Elizabeth, Grace, Mikayla and Oli. Bonsai Days is a short game about patience. Over fifteen days you water, prune and shape a tree with Haruki-sensei, an old bonsai keeper, while he teaches you the history of bonsai. The prototype already works, and today we’re asking for the money to launch it.',
     },
     // 2 --------------------------------------------------------------------------------
     {
@@ -29,7 +29,7 @@
           <div class="side game"><h3>Bonsai Days</h3>
             <dl><dt>Time</dt><dd>20 minutes</dd><dt>Space</dt><dd>A phone</dd><dt>Cost</dt><dd>$10</dd><dt>Risk</dt><dd>Safe to fail</dd></dl></div>
         </div>`,
-      notes: 'Here\'s the problem. A real bonsai takes years of daily care, outdoor space, and money for tools and soil, and the tree can still die. So most people who love bonsai only ever look at one. Our question was whether a game could carry the same feeling of care and dedication, in about twenty minutes, on a phone, where failing is safe.',
+      notes: 'Here’s the problem. A real bonsai takes years of daily care, outdoor space, and money for tools and soil, and it can still die. So most people who love bonsai only ever look at one. We asked whether a game could give the same feeling of care in twenty minutes, where failing is safe.',
     },
     // 3 --------------------------------------------------------------------------------
     {
@@ -41,14 +41,14 @@
           <div class="node n2" data-beat="2"><span class="when">Year 1</span><h3>$10 on Steam and phones</h3></div>
           <div class="node n3" data-beat="3"><span class="when">Years 2 and 3</span><h3>$2 to $5 add-ons</h3></div>
         </div>`,
-      notes: 'Our vision is that anyone can grow a bonsai and learn where it comes from, in one evening. The strategy has three steps. Today there\'s a working prototype on the web, with fifteen days, three trees, three art styles and a pot studio. In year one it launches as a ten-dollar game on Steam, iPhone and Android, with chapter one free as a demo. Then add-ons from two to five dollars bring new trees, glazes and seasons.',
+      notes: 'Our vision is that anyone can grow a bonsai and learn where it comes from in one evening. Today we have a working web prototype with three trees, three art styles and a pot studio. In year one we launch a ten-dollar game on Steam and phones, with a free demo. Then add-ons from two to five dollars bring new trees, glazes and seasons.',
     },
     // 4 --------------------------------------------------------------------------------
     {
       season: 'spring', facts: ['sago', 'steamCozy'],
       html: () => `<h2>Our players: cozy gamers who want a stress-free way to explore an intimidating hobby</h2>
         <div class="player-stats">${stat('186%', 'growth in cozy games on Steam in the last year')}${stat('~50%', 'of gamers play cozy games to relax')}${stat('~53%', 'play to take a break from stress and anxiety')}</div>`,
-      notes: 'Our players are cozy gamers who want a stress-free way to explore an intimidating hobby. Cozy games on Steam grew 186 percent in the last year. About half of gamers play cozy games to relax, and about 53 percent play to take a break from stress and anxiety. A real bonsai feels risky and slow, and our game lets them try it without the pressure.',
+      notes: 'Our players are cozy gamers who want a stress-free way to explore an intimidating hobby. Cozy games on Steam grew 186 percent in the last year. About half of gamers play them to relax, and about 53 percent play to take a break from stress and anxiety.',
     },
     // 5 --------------------------------------------------------------------------------
     {
@@ -60,7 +60,7 @@
           <div class="b"><h3>Goals</h3><p>Land an internship</p><p>Get involved on campus</p><p>Keep her own garden</p><p>Grow a bonsai</p></div>
           <div class="b"><h3>Challenges</h3><p>No time for hobbies</p><p>Stress and anxiety</p><p>Afraid a real tree will die</p></div>
         </div>`,
-      notes: 'Meet Evelyn, our customer persona. She’s a twenty-year-old marketing sophomore at NYU who wants an internship and wants to get involved on campus. She loves gaming, gardening, reading and baking, but her schedule leaves little room for them. She would love to grow a bonsai, but she doesn’t have the time to care for one and she’s afraid it will die. When she does have time, she plays cozy games to escape her anxiety. Bonsai Days is built for her.',
+      notes: 'Meet Evelyn, our persona. She’s a twenty-year-old marketing sophomore at NYU, busy chasing an internship and campus clubs. She loves gaming, gardening, reading and baking, but has little time for them. She’d love to grow a bonsai, but she’s afraid it would die. When she has a free moment, she plays cozy games to escape her anxiety. Bonsai Days is built for her.',
     },
     // 6 --------------------------------------------------------------------------------
     {
@@ -82,7 +82,7 @@
               <span class="ax x">Real plant care</span><span class="ax y">Story and culture</span></div>
           </div>`;
       },
-      notes: 'Here\'s the competition, placed by our own judgment. Bonsai simulators like Tree.Bonsai teach pruning but have no story. Viridi is a free plant game that sells seedlings. Story games like Botany Manor and Unpacking have no real plant care. Stardew Valley and Unpacking prove people pay for calm games: over 41 million and over 1 million copies. Bonsai Days is the only one in the top-right corner.',
+      notes: 'Here’s the competition, placed by our own judgment. Tree.Bonsai teaches pruning but has no story. Viridi is a free plant game. Botany Manor and Unpacking have stories but no real plant care. Stardew Valley and Unpacking prove people pay for calm games, with over 41 million and over 1 million copies sold. Only Bonsai Days teaches both care and culture.',
     },
     // 7 --------------------------------------------------------------------------------
     {
@@ -96,7 +96,7 @@
           <dt>Unlike</dt><dd>costly in-person or online classes,</dd>
           <dt>Bonsai Days</dt><dd class="key">lets players relax, learn and grow at their own pace.</dd>
         </dl>`,
-      notes: 'Here’s our unique value proposition. For cozy gamers who want an accessible, relaxing way to explore bonsai, Bonsai Days is a PC and mobile game that brings the art of bonsai into a digital experience while keeping its meditative, thoughtful feel. Each day is a short story scene and one hands-on moment: watering, pruning or a design choice. Unlike costly in-person or online classes, Bonsai Days lets players relax, learn and grow at their own pace.',
+      notes: 'Here’s our solution and unique value proposition. For cozy gamers seeking an accessible, relaxing way to explore bonsai, Bonsai Days is a PC and mobile game that brings the art of bonsai into a digital experience while keeping its meditative, thoughtful feel. Each day is a short story and one hands-on moment: watering, pruning or a design choice. Unlike costly in-person or online classes, Bonsai Days lets players relax, learn and grow at their own pace.',
     },
     // 8 --------------------------------------------------------------------------------
     {
@@ -112,7 +112,7 @@
           <div class="vcircle"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="140" fill="var(--tone)" stroke="var(--ink)" stroke-width="3"/><path d="M150 150V10M150 150L271 220M150 150L29 220" stroke="var(--ink)" stroke-width="3"/></svg>
             <span class="c1">Jobs</span><span class="c2">Pains</span><span class="c3">Gains</span></div>
         </div>`,
-      notes: 'Here\'s how the game fits players like Evelyn. Our products are a fifteen-day story game and a pot studio where you design your own pot. They relieve the pains: you finish in about twenty minutes, and with no real tree at risk you can always try again, with no timers or stat meters. And they create gains: the art changes from woodblock to manga to light as your tree grows, and the characters teach the real history.',
+      notes: 'Here’s how the game fits players like Evelyn. We offer a fifteen-day story game and a pot studio. They relieve her pains: it takes twenty minutes, and with no real tree at risk she can always try again. And they create gains: the art changes as her tree grows, and the characters teach real history.',
     },
     // 9 --------------------------------------------------------------------------------
     {
@@ -129,7 +129,7 @@
           <div class="b co"><h3>Costs</h3><p>Development, art, marketing, 30% store fees</p></div>
           <div class="b rs"><h3>Revenue</h3><p>$10 game, $2 to $5 add-ons</p></div>
         </div>`,
-      notes: 'This is our business model canvas. Players buy the game once for ten dollars, with no ads, and can buy add-ons from two to five dollars: new trees, pot glazes and seasonal chapters. We sell through Steam, the App Store and Google Play, with chapter one free on the web as a demo, and we reach players through cozy-game streamers and bonsai clubs. Our biggest costs are development, art, marketing and the stores\' thirty percent cut.',
+      notes: 'This is our business model canvas. Players buy the game once for ten dollars, and add-ons cost two to five dollars. We sell on Steam, the App Store and Google Play with a free web demo, and we reach players through cozy-game streamers and bonsai clubs. Our biggest costs are development, art, marketing and the stores’ thirty percent.',
     },
     // 10 -------------------------------------------------------------------------------
     {
@@ -158,7 +158,7 @@
         return `<h2>Use of funds: $100,000 to launch in 12 months</h2>
           <div class="uses">${uses.map(bar).join('')}</div>`;
       },
-      notes: 'We\'re asking for one hundred thousand dollars. Forty thousand goes to development and porting the game to Steam and phones. Twenty thousand is marketing: a trailer, festivals and creators. Fifteen thousand is art, music and sound, ten is two add-on packs ready at launch, ten is playtesting and translation, and five is legal and store fees. Our milestones: a Steam page and free demo by month six, a Steam Next Fest by month nine, and launch by month twelve.',
+      notes: 'We’re asking for one hundred thousand dollars. Forty thousand goes to development and ports, twenty to marketing, fifteen to art, music and sound, ten to add-on packs, ten to playtesting and translation, and five to legal and store fees. We’ll have a Steam page and demo by month six, and launch by month twelve.',
     },
     // 12 -------------------------------------------------------------------------------
     {
@@ -177,7 +177,7 @@
             <ul class="assume"><li>$10 game</li><li>$2 to $5 add-ons</li><li>3,000 copies in month 1</li><li>30% to the stores</li></ul>
           </div>`;
       },
-      notes: `Here’s our four-year pro forma. The game sells for ten dollars, and about one in six buyers also buys an add-on at around three fifty. We start at three thousand copies in the launch month, and sales grow thirty, fifty and sixty percent in the following years. The stores take thirty percent. Revenue goes from about ${spoken(M.rows[0].revenue)} in year one to ${spoken(M.rows[3].revenue)} in year four. We lose about ${spoken(-M.rows[0].net)} in year one and ${spoken(-M.rows[1].net)} in year two, which the hundred thousand dollar raise covers. We turn a profit in year three, about ${spoken(M.rows[2].net)} after tax, and about ${spoken(M.rows[3].net)} in year four.`,
+      notes: `Here’s our four-year pro forma. The game sells for ten dollars, and about one in six buyers also buys an add-on. We start at three thousand copies in the first month. Revenue rises from about ${k(M.rows[0].revenue)} thousand dollars in year one to ${k(M.rows[3].revenue)} thousand in year four. We lose about ${k(-M.rows[0].net)} and ${k(-M.rows[1].net)} thousand dollars in the first two years, which the raise covers, and we turn a profit in year three: about ${k(M.rows[2].net)} thousand after tax, then ${k(M.rows[3].net)} thousand in year four.`,
     },
     // 13 -------------------------------------------------------------------------------
     {
@@ -188,7 +188,7 @@
             <p class="byline">${TEAM}</p></div>
           <div class="finale-tree">${bonsai(1, 1, 'autumn', 'big')}</div>
         </div>`,
-      notes: 'So that\'s Bonsai Days: real bonsai care and its history, in a game you finish in an evening. With one hundred thousand dollars it launches on Steam and phones in twelve months. The tree you\'ve watched grow through this deck is drawn by the game itself, and you can play the prototype today. Thank you.',
+      notes: 'So that’s Bonsai Days: real bonsai care and its history, in one evening. With one hundred thousand dollars, it launches on Steam and phones in twelve months. The tree you’ve watched grow through this deck is drawn by the game itself, and you can play it today. Thank you.',
     },
   ];
 

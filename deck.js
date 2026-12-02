@@ -80,7 +80,7 @@
 
   function tick() {
     const t = talkStart ? Math.floor((Date.now() - talkStart) / 1000) : 0;
-    $('#notes-timer').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')} of 6:00`;
+    $('#notes-timer').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')} of 5:00`;
   }
 
   addEventListener('keydown', (e) => {
