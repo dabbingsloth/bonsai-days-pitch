@@ -200,8 +200,9 @@ svg [data-beat].shown { transform: none; }
 /* 12. finale */
 .finale { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 640px; align-items: center; gap: 30px; }
 .finale h2 { font-size: 80px; }
-.finale .play { margin-top: 34px; font-size: 28px; }
-.finale .play b { color: var(--indigo); font-weight: 700; }
+.finale .play { margin-top: 40px; display: flex; align-items: center; gap: 32px; font-size: 26px; }
+.finale .qr { width: 230px; height: 230px; padding: 16px; background: #fbf5e6; border: var(--line); box-shadow: var(--print-shadow); }
+.finale .play b { display: block; margin-top: 6px; white-space: nowrap; font-size: 24px; color: var(--indigo); font-weight: 700; }
 .finale-tree { height: 680px; display: flex; align-items: flex-end; justify-content: center; }
 .finale-tree .bonsai { width: 100%; height: 100%; }
 
