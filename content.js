@@ -193,8 +193,8 @@
     {
       season: 'autumn', facts: ['game'], finale: true,
       html: () => `<div class="finale">
-          <div class="finale-text"><h2>We're asking for $100,000</h2>
-            <div class="play"><img class="qr" src="qr-game.svg" alt="QR code linking to dabbingsloth.github.io/bonsai-days"><p>Scan to play the prototype<b>dabbingsloth.github.io/bonsai-days</b></p></div>
+          <div class="finale-text"><h2>Scan to play the prototype</h2>
+            <div class="play"><img class="qr" src="qr-game.svg" alt="QR code linking to dabbingsloth.github.io/bonsai-days"><p><b>dabbingsloth.github.io/bonsai-days</b></p></div>
             <p class="byline">${TEAM}</p></div>
           <div class="finale-tree">${bonsai(1, 1, 'autumn', 'big')}</div>
         </div>`,
